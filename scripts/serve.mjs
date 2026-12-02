@@ -7,11 +7,11 @@ import { run } from "./fetch.mjs";
 
 const PUB = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const PORT = process.env.PORT || 8787;
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml" };
 
 createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
-  const file = join(PUB, path === "/" ? "index.html" : path);
+  const file = join(PUB, path.endsWith("/") ? path + "index.html" : path);
   if (!file.startsWith(PUB)) { res.writeHead(403).end(); return; }
   try {
     const body = await readFile(file);

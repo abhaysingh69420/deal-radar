@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /deals.json
+
+Sitemap: https://deals.maskali.dev/sitemap.xml
